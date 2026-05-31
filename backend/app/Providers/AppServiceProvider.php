@@ -50,6 +50,20 @@ class AppServiceProvider extends ServiceProvider
             });
         });
 
+        RateLimiter::for('account-deletion-submit', function (Request $request) {
+            $userKey = $request->user()?->getAuthIdentifier() ?? $request->ip();
+
+            return Limit::perHour(3)->by('account-deletion|'.$userKey)->response(function (Request $request, array $headers) {
+                $retryAfter = (int) ($headers['Retry-After'] ?? 3600);
+
+                return response()->json([
+                    'message' => 'Too many attempts. Please wait and try again later.',
+                    'error_code' => 'rate_limited',
+                    'retry_after_seconds' => $retryAfter,
+                ], 429, $headers);
+            });
+        });
+
         if (config('app.force_https')) {
             URL::forceScheme('https');
         }

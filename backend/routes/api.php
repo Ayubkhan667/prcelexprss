@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AttendanceController;
+use App\Http\Controllers\Api\AccountDeletionRequestController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\HrModuleController;
@@ -42,6 +43,9 @@ Route::middleware(['auth:sanctum', 'active-user-session', 'track-token-metadata'
     Route::post('/auth/change-password', [AuthController::class, 'changePassword']);
     Route::post('/auth/biometric-token', [AuthController::class, 'createBiometricToken']);
     Route::delete('/auth/biometric-token', [AuthController::class, 'destroyBiometricToken']);
+    Route::post('/account-deletion-requests', [AccountDeletionRequestController::class, 'store'])
+        ->middleware('throttle:account-deletion-submit');
+    Route::get('/account-deletion-requests/me', [AccountDeletionRequestController::class, 'me']);
 
     Route::get('/branches', [BranchController::class, 'index']);
     Route::get('/branches/{id}', [BranchController::class, 'show']);
@@ -108,6 +112,8 @@ Route::middleware(['auth:sanctum', 'active-user-session', 'track-token-metadata'
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/audit-logs', [HrModuleController::class, 'auditLogs']);
+        Route::get('/admin/account-deletion-requests', [AccountDeletionRequestController::class, 'index']);
+        Route::patch('/admin/account-deletion-requests/{accountDeletionRequest}', [AccountDeletionRequestController::class, 'update']);
 
         Route::post('/branches', [BranchController::class, 'store']);
         Route::put('/branches/{id}', [BranchController::class, 'update']);
