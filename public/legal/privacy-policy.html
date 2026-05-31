@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[APP_NAME] Privacy Policy</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.6; color: #172033; background: #f6f8fb; }
+    main { max-width: 920px; margin: 0 auto; padding: 32px 18px 56px; }
+    article { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 12px 30px rgba(23,32,51,.08); }
+    h1 { margin-top: 0; color: #0d47a1; }
+    h2 { margin-top: 28px; color: #18345f; }
+    .draft { color: #b45309; font-weight: 700; }
+    code { background: #eef3ff; padding: 2px 6px; border-radius: 6px; }
+    @media (max-width: 640px) { article { padding: 20px; border-radius: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <p class="draft">DRAFT - Owner review required before production release</p>
+    <h1>[APP_NAME] Privacy Policy</h1>
+    <p><strong>Effective date:</strong> [EFFECTIVE_DATE]</p>
+    <p>This draft explains how [COMPANY_NAME] may collect and use information for [APP_NAME], an attendance and HR management application.</p>
+    <h2>Data collected</h2>
+    <p>The app may process account details, staff profile details, employment information, identity-document metadata, attendance records, location and Wi-Fi verification data, device identifiers, attendance selfies, HR operations records, notifications, support messages, and audit logs.</p>
+    <h2>Use of data</h2>
+    <p>Data may be used for authentication, HR administration, attendance verification, payroll support, notifications, support, security, audit logging, and account deletion processing.</p>
+    <h2>Firebase services</h2>
+    <p>The inspected app references Firebase Core and Firebase Cloud Messaging. Account deletion requests are submitted through authenticated Laravel API routes, not through Firestore documents. Analytics and Crashlytics were not found in the inspected app code.</p>
+    <h2>Account deletion</h2>
+    <p>Users can request deletion inside the app or by using [ACCOUNT_DELETION_URL]. Requests are reviewed by an authorized admin. Some records may be retained where legally required.</p>
+    <h2>Contact</h2>
+    <p>Privacy contact: [PRIVACY_CONTACT_EMAIL]<br>Support: [SUPPORT_EMAIL]</p>
+  </article>
+</main>
+</body>
+</html>
