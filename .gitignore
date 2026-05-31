@@ -53,3 +53,18 @@ app.*.map.json
 !.env.example
 !backend/.env.example
 !backend/.env.production.example
+functions/.env
+functions/.env.*
+**/serviceAccount*.json
+**/service-account*.json
+**/*credentials*.json
+**/*.pem
+**/*.p12
+**/*.key
+**/key.properties
+**/*.keystore
+lib/core/constants/api_keys.dart
+
+# Local editor and accidental test projects
+.vscode/
+my_dart_project/
