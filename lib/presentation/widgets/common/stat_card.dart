@@ -92,8 +92,8 @@ class StatCard extends StatelessWidget {
             if (subtitle != null) ...[
               const SizedBox(height: 2),
               Text(subtitle!,
-                  style: const TextStyle(
-                      fontSize: 10, color: AppColors.textHint)),
+                  style:
+                      const TextStyle(fontSize: 10, color: AppColors.textHint)),
             ],
           ],
         ),
@@ -162,8 +162,8 @@ class DashboardStatCard extends StatelessWidget {
                 ),
                 if (trend != null)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 6, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.22),
                       borderRadius: BorderRadius.circular(20),

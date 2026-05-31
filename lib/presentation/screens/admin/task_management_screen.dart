@@ -176,9 +176,12 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
               scrollDirection: Axis.horizontal,
               children: [
                 _statusChip('', context.tr('all_label')),
-                _statusChip(AppConstants.taskStatusPending, context.tr('pending_label')),
-                _statusChip(AppConstants.taskStatusCompleted, context.tr('completed_label')),
-                _statusChip(AppConstants.taskStatusTerminated, context.tr('closed_label')),
+                _statusChip(AppConstants.taskStatusPending,
+                    context.tr('pending_label')),
+                _statusChip(AppConstants.taskStatusCompleted,
+                    context.tr('completed_label')),
+                _statusChip(AppConstants.taskStatusTerminated,
+                    context.tr('closed_label')),
               ],
             ),
           ),
@@ -324,11 +327,14 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _metaChip(Icons.schedule, '${context.tr('due_prefix')} $dueText', AppColors.primary),
+              _metaChip(Icons.schedule, '${context.tr('due_prefix')} $dueText',
+                  AppColors.primary),
               if (task.isDailyTask)
-                _metaChip(Icons.today, context.tr('daily_task'), AppColors.warning),
+                _metaChip(
+                    Icons.today, context.tr('daily_task'), AppColors.warning),
               if (task.assignedToAll)
-                _metaChip(Icons.groups_2, context.tr('all_staff_batch'), AppColors.accent),
+                _metaChip(Icons.groups_2, context.tr('all_staff_batch'),
+                    AppColors.accent),
               _metaChip(
                 Icons.admin_panel_settings,
                 '${context.tr('by_prefix')} ${task.assignedBy}',
@@ -410,7 +416,8 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.assignment_outlined, size: 72, color: AppColors.textHint),
+          const Icon(Icons.assignment_outlined,
+              size: 72, color: AppColors.textHint),
           const SizedBox(height: 12),
           Text(
             context.tr('no_task_cards'),
@@ -532,7 +539,8 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                       controller: descriptionCtrl,
                       minLines: 3,
                       maxLines: 5,
-                      decoration: _fieldDecoration(context.tr('task_description')),
+                      decoration:
+                          _fieldDecoration(context.tr('task_description')),
                     ),
                     const SizedBox(height: 12),
                     SwitchListTile.adaptive(
@@ -546,7 +554,8 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                     if (!assignToAll)
                       DropdownButtonFormField<String>(
                         value: selectedStaffId.isEmpty ? null : selectedStaffId,
-                        decoration: _fieldDecoration(context.tr('select_employee')),
+                        decoration:
+                            _fieldDecoration(context.tr('select_employee')),
                         items: activeStaff
                             .map(
                               (staff) => DropdownMenuItem<String>(

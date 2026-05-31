@@ -49,10 +49,13 @@ class SalaryManagementScreen extends ConsumerWidget {
                     'OMR ${totalNet.toStringAsFixed(0)}',
                     AppColors.primary,
                     Icons.payments),
-                _summaryItem(context.tr('pending_status'), pendingCount.toString(),
-                    AppColors.warning, Icons.pending_actions),
-                _summaryItem(context.tr('paid_status'), paidCount.toString(), AppColors.success,
-                    Icons.check_circle_outline),
+                _summaryItem(
+                    context.tr('pending_status'),
+                    pendingCount.toString(),
+                    AppColors.warning,
+                    Icons.pending_actions),
+                _summaryItem(context.tr('paid_status'), paidCount.toString(),
+                    AppColors.success, Icons.check_circle_outline),
               ],
             ),
           ),
@@ -127,25 +130,26 @@ class SalaryManagementScreen extends ConsumerWidget {
                   children: [
                     _salaryRow(context.tr('basic_salary'), salary.basicSalary,
                         AppColors.textPrimary),
-                    _salaryRow(
-                        context.tr('overtime'), salary.overtimeAmount, AppColors.success),
+                    _salaryRow(context.tr('overtime'), salary.overtimeAmount,
+                        AppColors.success),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _salaryRow(
-                        context.tr('allowance'), salary.allowance, AppColors.primary),
-                    _salaryRow(context.tr('deduction'), salary.deduction, AppColors.error),
+                    _salaryRow(context.tr('allowance'), salary.allowance,
+                        AppColors.primary),
+                    _salaryRow(context.tr('deduction'), salary.deduction,
+                        AppColors.error),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _salaryRow(context.tr('loan_deduction'), salary.loanDeduction,
-                        AppColors.error),
-                    _salaryRow(context.tr('absence_ded_short'), salary.absenceDeduction,
-                        AppColors.error),
+                    _salaryRow(context.tr('loan_deduction'),
+                        salary.loanDeduction, AppColors.error),
+                    _salaryRow(context.tr('absence_ded_short'),
+                        salary.absenceDeduction, AppColors.error),
                   ],
                 ),
                 const Divider(height: 16),
@@ -245,7 +249,8 @@ class SalaryManagementScreen extends ConsumerWidget {
             _detailRow(ctx.tr('allowance'), salary.allowance, false),
             const Divider(height: 16),
             _detailRow(ctx.tr('loan_deduction'), salary.loanDeduction, true),
-            _detailRow(ctx.tr('absence_ded_short'), salary.absenceDeduction, true),
+            _detailRow(
+                ctx.tr('absence_ded_short'), salary.absenceDeduction, true),
             _detailRow(ctx.tr('other_deduction'), salary.deduction, true),
             _detailRow(ctx.tr('penalty'), salary.penalty, true),
             const Divider(height: 16),

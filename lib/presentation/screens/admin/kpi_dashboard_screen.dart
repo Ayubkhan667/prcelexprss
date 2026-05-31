@@ -245,11 +245,16 @@ class KpiDashboardScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             // Score bars
-            _scoreLine(context.tr('attendance_label'), k.attendanceScore, 40, AppColors.present),
-            _scoreLine(context.tr('punctuality'), k.punctualityScore, 25, AppColors.primary),
-            _scoreLine(context.tr('overtime'), k.overtimeScore, 15, AppColors.accent),
-            _scoreLine(context.tr('location_short'), k.locationScore, 10, AppColors.success),
-            _scoreLine(context.tr('discipline_short'), k.disciplineScore, 10, AppColors.warning),
+            _scoreLine(context.tr('attendance_label'), k.attendanceScore, 40,
+                AppColors.present),
+            _scoreLine(context.tr('punctuality'), k.punctualityScore, 25,
+                AppColors.primary),
+            _scoreLine(
+                context.tr('overtime'), k.overtimeScore, 15, AppColors.accent),
+            _scoreLine(context.tr('location_short'), k.locationScore, 10,
+                AppColors.success),
+            _scoreLine(context.tr('discipline_short'), k.disciplineScore, 10,
+                AppColors.warning),
           ],
         ),
       ),
@@ -292,17 +297,22 @@ class KpiDashboardScreen extends ConsumerWidget {
       decoration: _cardDecor(),
       child: Column(
         children: [
-          _weightRow(context.tr('attendance_label'), 40, AppColors.present, context),
+          _weightRow(
+              context.tr('attendance_label'), 40, AppColors.present, context),
           _weightRow(context.tr('punctuality'), 25, AppColors.primary, context),
-          _weightRow(context.tr('overtime_extra_support'), 15, AppColors.accent, context),
-          _weightRow(context.tr('location_compliance'), 10, AppColors.success, context),
-          _weightRow(context.tr('discipline_violation'), 10, AppColors.warning, context),
+          _weightRow(context.tr('overtime_extra_support'), 15, AppColors.accent,
+              context),
+          _weightRow(context.tr('location_compliance'), 10, AppColors.success,
+              context),
+          _weightRow(context.tr('discipline_violation'), 10, AppColors.warning,
+              context),
         ],
       ),
     );
   }
 
-  Widget _weightRow(String label, int weight, Color color, BuildContext context) {
+  Widget _weightRow(
+      String label, int weight, Color color, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(

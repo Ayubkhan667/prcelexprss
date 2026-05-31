@@ -121,10 +121,12 @@ class LoanManagementScreen extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('${(loan.repaymentProgress * 100).toStringAsFixed(0)}${context.tr('percent_paid')}',
+              Text(
+                  '${(loan.repaymentProgress * 100).toStringAsFixed(0)}${context.tr('percent_paid')}',
                   style:
                       const TextStyle(fontSize: 11, color: AppColors.success)),
-              Text('OMR ${loan.balanceAmount.toStringAsFixed(0)} ${context.tr('remaining_balance')}',
+              Text(
+                  'OMR ${loan.balanceAmount.toStringAsFixed(0)} ${context.tr('remaining_balance')}',
                   style: const TextStyle(fontSize: 11, color: AppColors.error)),
             ],
           ),
@@ -149,7 +151,8 @@ class LoanManagementScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text('${context.tr('loan_date')}: ${AppUtils.formatDate(loan.loanDate)}',
+          Text(
+              '${context.tr('loan_date')}: ${AppUtils.formatDate(loan.loanDate)}',
               style: const TextStyle(
                   fontSize: 11, color: AppColors.textSecondary)),
         ],

@@ -97,7 +97,8 @@ class AdminDashboardScreen extends ConsumerWidget {
                                     '${_greeting(context)} 👋',
                                     style: TextStyle(
                                         fontSize: 13,
-                                        color: Colors.white.withValues(alpha: 0.8),
+                                        color:
+                                            Colors.white.withValues(alpha: 0.8),
                                         fontWeight: FontWeight.w500),
                                   ),
                                   const SizedBox(height: 2),
@@ -114,14 +115,16 @@ class AdminDashboardScreen extends ConsumerWidget {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 3),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.18),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.18),
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
                                       AppUtils.formatDate(date),
                                       style: TextStyle(
                                           fontSize: 11,
-                                          color: Colors.white.withValues(alpha: 0.95),
+                                          color: Colors.white
+                                              .withValues(alpha: 0.95),
                                           fontWeight: FontWeight.w500),
                                     ),
                                   ),
@@ -131,11 +134,13 @@ class AdminDashboardScreen extends ConsumerWidget {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                      color: Colors.white.withValues(alpha: 0.4),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.4),
                                       width: 2.5),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.primaryDark.withValues(alpha: 0.4),
+                                      color: AppColors.primaryDark
+                                          .withValues(alpha: 0.4),
                                       blurRadius: 12,
                                       offset: const Offset(0, 4),
                                     ),
@@ -143,7 +148,8 @@ class AdminDashboardScreen extends ConsumerWidget {
                                 ),
                                 child: CircleAvatar(
                                   radius: 24,
-                                  backgroundColor: Colors.white.withValues(alpha: 0.22),
+                                  backgroundColor:
+                                      Colors.white.withValues(alpha: 0.22),
                                   child: Text(
                                     AppUtils.getInitials(user?.name ?? 'A'),
                                     style: const TextStyle(
@@ -549,7 +555,9 @@ class AdminDashboardScreen extends ConsumerWidget {
               children: [
                 Text(label,
                     style: const TextStyle(
-                        fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w500)),
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w500)),
                 const SizedBox(height: 2),
                 Text(value ?? '-',
                     style: const TextStyle(

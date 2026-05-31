@@ -21,6 +21,12 @@ import '../../../data/providers/auth_provider.dart';
 import '../../../data/services/attendance_capture_service.dart';
 import '../../../data/services/device_binding_service.dart';
 import '../../../data/services/offline_attendance_queue_service.dart';
+import '../../widgets/attendance/clock_card.dart';
+import '../../widgets/attendance/offline_queue_card.dart';
+import '../../widgets/attendance/staff_details_card.dart';
+import '../../widgets/attendance/range_policy_card.dart';
+import '../../widgets/attendance/verification_status_card.dart';
+import '../../widgets/attendance/attendance_action_button.dart';
 
 class CheckinCheckoutScreen extends ConsumerStatefulWidget {
   const CheckinCheckoutScreen({super.key});
@@ -1124,15 +1130,19 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            _buildClockCard(),
+            ClockCard(now: _now),
             const SizedBox(height: 16),
             if (_pendingQueueCount > 0) ...[
-              _buildOfflineQueueCard(),
+              OfflineQueueCard(
+                pendingQueueCount: _pendingQueueCount,
+                isSubmitting: _isSubmitting,
+                onSync: () => _syncOfflineQueue(showFeedback: true),
+              ),
               const SizedBox(height: 16),
             ],
-            _buildStaffCard(staff, shift, branch),
+            StaffDetailsCard(staff: staff, shift: shift, branch: branch),
             const SizedBox(height: 16),
-            _buildRangePolicyCard(staff, branch),
+            RangePolicyCard(staff: staff, branch: branch),
             const SizedBox(height: 16),
             if (activeAttendance != null) ...[
               _buildDutyStatusCard(
@@ -1142,7 +1152,7 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
               ),
               const SizedBox(height: 16),
             ],
-            _buildAccessCard(
+            VerificationStatusCard(
               title: 'Location Verification',
               icon: canProceed
                   ? Icons.location_on_rounded
@@ -1165,7 +1175,7 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
                     ),
             ),
             const SizedBox(height: 12),
-            _buildAccessCard(
+            VerificationStatusCard(
               title: 'Office Wi-Fi Verification',
               icon: Icons.wifi_rounded,
               color: _accessResult?.wifi.canProceed == true
@@ -1226,7 +1236,7 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
                 ],
               ),
             const SizedBox(height: 24),
-            _AttendanceButton(
+            AttendanceActionButton(
               isLoading: _isSubmitting,
               isCheckedIn: activeAttendance != null,
               canSubmit: activeAttendance == null ? canSubmit : canSubmit,
@@ -1253,251 +1263,6 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildClockCard() {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF071A3E), Color(0xFF0D47A1), Color(0xFF1565C0)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF1565C0).withValues(alpha: 0.35),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppUtils.formatTime(_now),
-                style: const TextStyle(
-                  fontSize: 44,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
-                  letterSpacing: 1,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                AppUtils.formatDate(_now),
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.white.withValues(alpha: 0.75),
-                ),
-              ),
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Icon(
-              Icons.access_time_rounded,
-              color: Colors.white,
-              size: 32,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOfflineQueueCard() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.warning.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.25)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.cloud_off_outlined, color: AppColors.warning),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              '$_pendingQueueCount attendance item(s) offline queue mein hain.',
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: _isSubmitting
-                ? null
-                : () => _syncOfflineQueue(showFeedback: true),
-            child: Text(context.tr('sync')),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStaffCard(
-    StaffModel staff,
-    ShiftModel shift,
-    BranchModel branch,
-  ) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.cardBg,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 46,
-            height: 46,
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFF1565C0), Color(0xFF42A5F5)],
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: Text(
-                AppUtils.getInitials(staff.name),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
-                  fontSize: 16,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  staff.name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                  ),
-                ),
-                Text(
-                  '${staff.shiftName} • ${staff.branchName}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                if (branch.wifiSsid != null && branch.wifiSsid!.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      'Office Wi-Fi: ${branch.wifiSsid}',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.primarySurface,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              '${shift.startTime} - ${shift.endTime}',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildRangePolicyCard(StaffModel staff, BranchModel branch) {
-    final employeeRange = staff.allowedLocationRadiusMeters;
-    final rangeSource =
-        employeeRange == null ? 'Branch default range' : 'Employee fixed range';
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.16)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppColors.primarySurface,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(Icons.radar_outlined, color: AppColors.primary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Assigned Range Rule',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${branch.allowedRadius.toStringAsFixed(0)}m from ${branch.branchName} • $rangeSource',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'Daily break limit: ${staff.dailyBreakMinutes} minutes',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -1703,71 +1468,6 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
     );
   }
 
-  Widget _buildAccessCard({
-    required String title,
-    required IconData icon,
-    required Color color,
-    required String message,
-    Widget? trailing,
-    String? subtitle,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 20),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                    color: color,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  message,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          if (trailing != null) trailing,
-        ],
-      ),
-    );
-  }
-
   Widget _buildWarningBanner(String message) {
     return Container(
       padding: const EdgeInsets.all(12),
@@ -1954,121 +1654,6 @@ class _CheckinCheckoutScreenState extends ConsumerState<CheckinCheckoutScreen>
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _AttendanceButton extends StatefulWidget {
-  const _AttendanceButton({
-    required this.isLoading,
-    required this.isCheckedIn,
-    required this.canSubmit,
-    required this.onTap,
-  });
-
-  final bool isLoading;
-  final bool isCheckedIn;
-  final bool canSubmit;
-  final VoidCallback? onTap;
-
-  @override
-  State<_AttendanceButton> createState() => _AttendanceButtonState();
-}
-
-class _AttendanceButtonState extends State<_AttendanceButton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
-  late final Animation<double> _scale;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 90),
-      reverseDuration: const Duration(milliseconds: 220),
-    );
-    _scale = Tween<double>(begin: 1.0, end: 0.94).animate(
-      CurvedAnimation(parent: _ctrl, curve: Curves.easeOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = widget.isCheckedIn
-        ? [AppColors.error, const Color(0xFFE57373)]
-        : [AppColors.success, const Color(0xFF66BB6A)];
-
-    final bool active = widget.canSubmit && !widget.isLoading;
-
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 200),
-      opacity: widget.canSubmit ? 1.0 : 0.52,
-      child: GestureDetector(
-        onTapDown: active ? (_) => _ctrl.forward() : null,
-        onTapUp: (_) => _ctrl.reverse(),
-        onTapCancel: () => _ctrl.reverse(),
-        onTap: active ? widget.onTap : null,
-        child: AnimatedBuilder(
-          animation: _ctrl,
-          builder: (_, child) =>
-              Transform.scale(scale: _scale.value, child: child),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            height: 58,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: colors),
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.first.withValues(alpha: 0.30),
-                  blurRadius: 16,
-                  offset: const Offset(0, 7),
-                ),
-              ],
-            ),
-            child: Center(
-              child: widget.isLoading
-                  ? const SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2.4,
-                      ),
-                    )
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          widget.isCheckedIn
-                              ? Icons.logout_rounded
-                              : Icons.login_rounded,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          widget.isCheckedIn ? 'Check Out' : 'Check In',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 16,
-                            letterSpacing: 0.3,
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-          ),
-        ),
       ),
     );
   }

@@ -177,7 +177,8 @@ class _LeaveApprovalScreenState extends ConsumerState<LeaveApprovalScreen>
                 ],
                 if (leave.rejectionReason != null) ...[
                   const SizedBox(height: 6),
-                  Text('${context.tr('rejection_prefix')}: ${leave.rejectionReason}',
+                  Text(
+                      '${context.tr('rejection_prefix')}: ${leave.rejectionReason}',
                       style: const TextStyle(
                           fontSize: 11, color: AppColors.error)),
                 ],
@@ -273,7 +274,8 @@ class _LeaveApprovalScreenState extends ConsumerState<LeaveApprovalScreen>
           title: Text(context.tr('reject_leave')),
           content: TextField(
             controller: reasonCtrl,
-            decoration: InputDecoration(labelText: context.tr('rejection_reason')),
+            decoration:
+                InputDecoration(labelText: context.tr('rejection_reason')),
             maxLines: 2,
           ),
           actions: [

@@ -107,7 +107,8 @@ class _AttendanceReportScreenState extends ConsumerState<AttendanceReportScreen>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _summaryItem(context.tr('total_label'), records.length, AppColors.primary),
+              _summaryItem(
+                  context.tr('total_label'), records.length, AppColors.primary),
               _summaryItem(
                   context.tr('present'),
                   records
@@ -208,11 +209,13 @@ class _AttendanceReportScreenState extends ConsumerState<AttendanceReportScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _miniStat(context.tr('total_label'), totalDays, AppColors.primary),
-                  _miniStat(context.tr('present'), presentDays, AppColors.present),
-                  _miniStat(context.tr('late'), lateDays, AppColors.late),
                   _miniStat(
-                      context.tr('ot_hrs'), totalOt.toStringAsFixed(1), AppColors.accent),
+                      context.tr('total_label'), totalDays, AppColors.primary),
+                  _miniStat(
+                      context.tr('present'), presentDays, AppColors.present),
+                  _miniStat(context.tr('late'), lateDays, AppColors.late),
+                  _miniStat(context.tr('ot_hrs'), totalOt.toStringAsFixed(1),
+                      AppColors.accent),
                 ],
               ),
             ],
@@ -292,7 +295,8 @@ class _AttendanceReportScreenState extends ConsumerState<AttendanceReportScreen>
               ],
             ),
             if (att.lateMinutes > 0)
-              Text('${context.tr('late_by_label')} ${att.lateMinutes} ${context.tr('minutes_short')}',
+              Text(
+                  '${context.tr('late_by_label')} ${att.lateMinutes} ${context.tr('minutes_short')}',
                   style: const TextStyle(fontSize: 10, color: AppColors.late)),
             if (att.overtimeHours > 0)
               Text('OT: ${att.overtimeHours.toStringAsFixed(1)}h',

@@ -58,7 +58,8 @@ class AdminSidebar extends ConsumerWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-              decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
+              decoration:
+                  const BoxDecoration(gradient: AppColors.primaryGradient),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -107,7 +108,8 @@ class AdminSidebar extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
@@ -133,68 +135,79 @@ class AdminSidebar extends ConsumerWidget {
                 children: [
                   // ── Quick Access ─────────────────────────────────────
                   _label('Quick Access'),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.notifications_outlined,
                     label: context.tr('notifications'),
                     color: AppColors.primary,
                     badge: unreadCount,
                     onTap: () => push(const NotificationScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.edit_calendar_outlined,
                     label: context.tr('manual_attendance_entry'),
                     color: AppColors.accent,
                     onTap: () => push(const ManualAttendanceScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.history_edu_outlined,
                     label: context.tr('attendance_edit_logs'),
                     color: AppColors.warning,
                     onTap: () => push(const AttendanceEditLogScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.receipt_long_outlined,
                     label: 'Expense Approvals',
                     color: const Color(0xFF00695C),
                     onTap: () => push(const ExpenseApprovalScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.assignment_outlined,
                     label: context.tr('task_cards'),
                     color: AppColors.primaryDark,
                     onTap: () => push(const TaskManagementScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.more_time_outlined,
                     label: context.tr('overtime_approval'),
                     color: AppColors.success,
                     onTap: () => push(const OvertimeApprovalScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.calendar_month_outlined,
                     label: 'Roster & Swaps',
                     color: const Color(0xFF0E7490),
                     onTap: () => push(const ShiftRosterScreen(adminMode: true)),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.event_outlined,
                     label: context.tr('holiday_calendar'),
                     color: const Color(0xFF6A1B9A),
                     onTap: () => push(const HolidayCalendarScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.badge_outlined,
                     label: 'Document Alerts',
                     color: AppColors.warning,
                     onTap: () => push(const DocumentAlertScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.campaign_outlined,
                     label: 'Announcements',
                     color: AppColors.primaryDark,
                     onTap: () => push(const AnnouncementManagementScreen()),
                   ),
-                  _navTile(context,
+                  _navTile(
+                    context,
                     icon: Icons.support_agent_outlined,
                     label: 'Helpdesk',
                     color: const Color(0xFFCC5500),
@@ -206,7 +219,8 @@ class AdminSidebar extends ConsumerWidget {
                   // ── HR Configuration ─────────────────────────────────
                   if (isAdmin) ...[
                     _label(context.tr('hr_configuration')),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.business,
                       title: context.tr('company_settings'),
                       subtitle: settings.companyName,
@@ -216,21 +230,24 @@ class AdminSidebar extends ConsumerWidget {
                       },
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.schedule,
                       title: context.tr('shift_management'),
                       subtitle: context.tr('create_edit_shifts'),
                       onTap: () => push(const ShiftManagementScreen()),
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.location_on_outlined,
                       title: context.tr('branch_management'),
                       subtitle: context.tr('manage_branches_geofences'),
                       onTap: () => push(const BranchManagementScreen()),
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.category_outlined,
                       title: context.tr('departments'),
                       subtitle:
@@ -241,7 +258,8 @@ class AdminSidebar extends ConsumerWidget {
                       },
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.admin_panel_settings_outlined,
                       title: context.tr('supervisor_permissions'),
                       subtitle: context.tr('control_supervisor_access'),
@@ -253,7 +271,8 @@ class AdminSidebar extends ConsumerWidget {
                   // ── Attendance Rules ──────────────────────────────────
                   if (isAdmin) ...[
                     _label(context.tr('attendance_rules')),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.access_time,
                       title: context.tr('grace_period'),
                       subtitle:
@@ -273,7 +292,8 @@ class AdminSidebar extends ConsumerWidget {
                       },
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.timer_outlined,
                       title: context.tr('standard_hours_title'),
                       subtitle:
@@ -293,7 +313,8 @@ class AdminSidebar extends ConsumerWidget {
                       },
                     ),
                     _divider(),
-                    _toggleTile(context,
+                    _toggleTile(
+                      context,
                       icon: Icons.gps_fixed,
                       title: context.tr('gps_enforcement'),
                       subtitle: context.tr('managed_backend_security'),
@@ -301,7 +322,8 @@ class AdminSidebar extends ConsumerWidget {
                       onChanged: null,
                     ),
                     _divider(),
-                    _toggleTile(context,
+                    _toggleTile(
+                      context,
                       icon: Icons.camera_alt_outlined,
                       title: context.tr('selfie_requirement'),
                       subtitle: settings.selfieRequired
@@ -317,10 +339,12 @@ class AdminSidebar extends ConsumerWidget {
                   // ── Salary & Payroll ──────────────────────────────────
                   if (isAdmin) ...[
                     _label(context.tr('salary_payroll')),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.payments,
                       title: context.tr('salary_cycle'),
-                      subtitle: '${_ordinal(settings.salaryCycleDay)} of every month',
+                      subtitle:
+                          '${_ordinal(settings.salaryCycleDay)} of every month',
                       onTap: () {
                         Navigator.pop(context);
                         _showPickerSheet(
@@ -336,7 +360,8 @@ class AdminSidebar extends ConsumerWidget {
                       },
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.account_balance,
                       title: context.tr('overtime_policy'),
                       subtitle:
@@ -350,13 +375,14 @@ class AdminSidebar extends ConsumerWidget {
                           unit: context.tr('hours_unit'),
                           options: [6, 7, 8, 9, 10],
                           current: settings.overtimeAfterHours.toInt(),
-                          onSelect: (v) => notifier.update(
-                              (s) => s.copyWith(overtimeAfterHours: v.toDouble())),
+                          onSelect: (v) => notifier.update((s) =>
+                              s.copyWith(overtimeAfterHours: v.toDouble())),
                         );
                       },
                     ),
                     _divider(),
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.remove_circle_outline,
                       title: context.tr('deduction_rules'),
                       subtitle:
@@ -370,8 +396,8 @@ class AdminSidebar extends ConsumerWidget {
                           unit: context.tr('percent_per_absent'),
                           options: [25, 50, 75, 100],
                           current: settings.absenceDeductionPercent.toInt(),
-                          onSelect: (v) => notifier.update((s) =>
-                              s.copyWith(absenceDeductionPercent: v.toDouble())),
+                          onSelect: (v) => notifier.update((s) => s.copyWith(
+                              absenceDeductionPercent: v.toDouble())),
                         );
                       },
                     ),
@@ -380,18 +406,20 @@ class AdminSidebar extends ConsumerWidget {
 
                   // ── Notifications ─────────────────────────────────────
                   _label(context.tr('notifications')),
-                  _toggleTile(context,
+                  _toggleTile(
+                    context,
                     icon: Icons.notifications_outlined,
                     title: context.tr('push_notifications_title'),
                     subtitle: settings.pushNotifications
                         ? context.tr('notifications_enabled_subtitle')
                         : context.tr('notifications_disabled_subtitle'),
                     value: settings.pushNotifications,
-                    onChanged: (v) =>
-                        notifier.update((s) => s.copyWith(pushNotifications: v)),
+                    onChanged: (v) => notifier
+                        .update((s) => s.copyWith(pushNotifications: v)),
                   ),
                   _divider(),
-                  _toggleTile(context,
+                  _toggleTile(
+                    context,
                     icon: Icons.volume_up_outlined,
                     title: context.tr('app_sounds'),
                     subtitle: settings.soundEnabled
@@ -402,7 +430,8 @@ class AdminSidebar extends ConsumerWidget {
                         notifier.update((s) => s.copyWith(soundEnabled: v)),
                   ),
                   _divider(),
-                  _toggleTile(context,
+                  _toggleTile(
+                    context,
                     icon: Icons.sms_outlined,
                     title: context.tr('sms_alerts'),
                     subtitle: context.tr('sms_gateway_required'),
@@ -414,7 +443,8 @@ class AdminSidebar extends ConsumerWidget {
 
                   // ── Backend ───────────────────────────────────────────
                   _label(context.tr('backend_configuration')),
-                  _settingsTile(context,
+                  _settingsTile(
+                    context,
                     icon: Icons.dns_outlined,
                     title: context.tr('api_server_url'),
                     subtitle: apiConfig.apiUrl.isEmpty
@@ -440,7 +470,8 @@ class AdminSidebar extends ConsumerWidget {
 
                   // ── Security ──────────────────────────────────────────
                   _label(context.tr('security')),
-                  _toggleTile(context,
+                  _toggleTile(
+                    context,
                     icon: Icons.phone_android,
                     title: context.tr('device_binding'),
                     subtitle: context.tr('enforced_backend_signin'),
@@ -448,7 +479,8 @@ class AdminSidebar extends ConsumerWidget {
                     onChanged: null,
                   ),
                   _divider(),
-                  _toggleTile(context,
+                  _toggleTile(
+                    context,
                     icon: Icons.location_off,
                     title: context.tr('mock_gps_detection'),
                     subtitle: settings.mockGpsDetection
@@ -459,7 +491,8 @@ class AdminSidebar extends ConsumerWidget {
                         notifier.update((s) => s.copyWith(mockGpsDetection: v)),
                   ),
                   _divider(),
-                  _settingsTile(context,
+                  _settingsTile(
+                    context,
                     icon: Icons.lock_outline,
                     title: context.tr('change_password'),
                     subtitle: context.tr('update_password'),
@@ -469,7 +502,8 @@ class AdminSidebar extends ConsumerWidget {
                     },
                   ),
                   _divider(),
-                  _settingsTile(context,
+                  _settingsTile(
+                    context,
                     icon: Icons.devices_outlined,
                     title: context.tr('logout_all_devices'),
                     subtitle: context.tr('sign_out_all_sessions'),
@@ -484,8 +518,8 @@ class AdminSidebar extends ConsumerWidget {
                   // ── Language ──────────────────────────────────────────
                   _label(context.tr('language')),
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 12),
@@ -516,9 +550,17 @@ class AdminSidebar extends ConsumerWidget {
                           ),
                           Row(
                             children: [
-                              _langChip('EN', !isArabic, () => localeNotifier.setLocale(const Locale('en'))),
+                              _langChip(
+                                  'EN',
+                                  !isArabic,
+                                  () => localeNotifier
+                                      .setLocale(const Locale('en'))),
                               const SizedBox(width: 8),
-                              _langChip('عر', isArabic, () => localeNotifier.setLocale(const Locale('ar'))),
+                              _langChip(
+                                  'عر',
+                                  isArabic,
+                                  () => localeNotifier
+                                      .setLocale(const Locale('ar'))),
                             ],
                           ),
                         ],
@@ -531,7 +573,8 @@ class AdminSidebar extends ConsumerWidget {
                   // ── Reports & Export ──────────────────────────────────
                   _label(context.tr('reports_export')),
                   if (isAdmin) ...[
-                    _settingsTile(context,
+                    _settingsTile(
+                      context,
                       icon: Icons.backup_outlined,
                       title: context.tr('backup_export'),
                       subtitle: context.tr('staff_data_export_desc'),
@@ -539,7 +582,8 @@ class AdminSidebar extends ConsumerWidget {
                     ),
                     _divider(),
                   ],
-                  _settingsTile(context,
+                  _settingsTile(
+                    context,
                     icon: Icons.file_download_outlined,
                     title: context.tr('export_formats'),
                     subtitle:
@@ -550,7 +594,8 @@ class AdminSidebar extends ConsumerWidget {
                     },
                   ),
                   _divider(),
-                  _settingsTile(context,
+                  _settingsTile(
+                    context,
                     icon: Icons.history,
                     title: context.tr('admin_audit_logs'),
                     subtitle: isAdmin
@@ -637,12 +682,10 @@ class AdminSidebar extends ConsumerWidget {
         child: Icon(icon, color: color, size: 19),
       ),
       title: Text(label,
-          style:
-              const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
       trailing: badge > 0
           ? Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
                 color: AppColors.accent,
                 borderRadius: BorderRadius.circular(20),
@@ -678,13 +721,11 @@ class AdminSidebar extends ConsumerWidget {
         child: Icon(icon, color: AppColors.primary, size: 17),
       ),
       title: Text(title,
-          style:
-              const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle,
-          style: const TextStyle(
-              fontSize: 10, color: AppColors.textSecondary)),
-      trailing: const Icon(Icons.chevron_right,
-          color: AppColors.textHint, size: 16),
+          style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+      trailing:
+          const Icon(Icons.chevron_right, color: AppColors.textHint, size: 16),
     );
   }
 
@@ -708,11 +749,9 @@ class AdminSidebar extends ConsumerWidget {
         child: Icon(icon, color: AppColors.primary, size: 17),
       ),
       title: Text(title,
-          style:
-              const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle,
-          style: const TextStyle(
-              fontSize: 10, color: AppColors.textSecondary)),
+          style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
       trailing: Switch(
         value: value,
         onChanged: onChanged,
@@ -730,8 +769,7 @@ class AdminSidebar extends ConsumerWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         decoration: BoxDecoration(
           gradient: selected ? AppColors.primaryGradient : null,
           color: selected ? null : AppColors.primarySurface,
@@ -812,8 +850,8 @@ class AdminSidebar extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (_) => _SidebarExportFormatsSheet(
-          settings: settings, notifier: notifier),
+      builder: (_) =>
+          _SidebarExportFormatsSheet(settings: settings, notifier: notifier),
     );
   }
 
@@ -936,8 +974,7 @@ class _SidebarPickerSheet extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 12),
                       decoration: BoxDecoration(
-                        gradient:
-                            selected ? AppColors.primaryGradient : null,
+                        gradient: selected ? AppColors.primaryGradient : null,
                         color: selected ? null : AppColors.primarySurface,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
@@ -950,8 +987,7 @@ class _SidebarPickerSheet extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color:
-                              selected ? Colors.white : AppColors.primary,
+                          color: selected ? Colors.white : AppColors.primary,
                         ),
                       ),
                     ),
@@ -972,8 +1008,7 @@ class _SidebarPickerSheet extends StatelessWidget {
 class _SidebarCompanySheet extends StatefulWidget {
   final HrSettings settings;
   final HrSettingsNotifier notifier;
-  const _SidebarCompanySheet(
-      {required this.settings, required this.notifier});
+  const _SidebarCompanySheet({required this.settings, required this.notifier});
 
   @override
   State<_SidebarCompanySheet> createState() => _SidebarCompanySheetState();
@@ -990,8 +1025,7 @@ class _SidebarCompanySheetState extends State<_SidebarCompanySheet> {
   void initState() {
     super.initState();
     _nameCtrl = TextEditingController(text: widget.settings.companyName);
-    _addressCtrl =
-        TextEditingController(text: widget.settings.companyAddress);
+    _addressCtrl = TextEditingController(text: widget.settings.companyAddress);
     _phoneCtrl = TextEditingController(text: widget.settings.companyPhone);
     _emailCtrl = TextEditingController(text: widget.settings.companyEmail);
   }
@@ -1058,12 +1092,11 @@ class _SidebarCompanySheetState extends State<_SidebarCompanySheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Company Settings',
-                      style: TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w800)),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   Text('Update company information',
                       style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSecondary)),
+                          fontSize: 12, color: AppColors.textSecondary)),
                 ],
               ),
             ],
@@ -1096,8 +1129,8 @@ class _SidebarCompanySheetState extends State<_SidebarCompanySheet> {
                       child: CircularProgressIndicator(
                           color: Colors.white, strokeWidth: 2))
                   : const Text('Save Changes',
-                      style: TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w700)),
+                      style:
+                          TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             ),
           ),
         ],
@@ -1113,8 +1146,7 @@ class _SidebarCompanySheetState extends State<_SidebarCompanySheet> {
       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle:
-            TextStyle(color: Colors.grey.shade500, fontSize: 13),
+        labelStyle: TextStyle(color: Colors.grey.shade500, fontSize: 13),
         prefixIcon: Icon(icon, size: 18, color: AppColors.primary),
         filled: true,
         fillColor: const Color(0xFFF6F8FF),
@@ -1128,8 +1160,7 @@ class _SidebarCompanySheetState extends State<_SidebarCompanySheet> {
             borderSide: BorderSide(color: Colors.grey.shade200)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide:
-                const BorderSide(color: AppColors.primary, width: 2)),
+            borderSide: const BorderSide(color: AppColors.primary, width: 2)),
       ),
     );
   }
@@ -1148,8 +1179,7 @@ class _SidebarDepartmentsSheet extends StatefulWidget {
       _SidebarDepartmentsSheetState();
 }
 
-class _SidebarDepartmentsSheetState
-    extends State<_SidebarDepartmentsSheet> {
+class _SidebarDepartmentsSheetState extends State<_SidebarDepartmentsSheet> {
   late List<String> _departments;
   final _addCtrl = TextEditingController();
 
@@ -1215,8 +1245,7 @@ class _SidebarDepartmentsSheetState
               ),
               const SizedBox(width: 12),
               const Text('Departments',
-                  style: TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             ],
           ),
           const SizedBox(height: 16),
@@ -1228,20 +1257,18 @@ class _SidebarDepartmentsSheetState
                   style: const TextStyle(fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'New department name',
-                    hintStyle: TextStyle(
-                        color: Colors.grey.shade400, fontSize: 13),
+                    hintStyle:
+                        TextStyle(color: Colors.grey.shade400, fontSize: 13),
                     filled: true,
                     fillColor: const Color(0xFFF6F8FF),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                            BorderSide(color: Colors.grey.shade200)),
+                        borderSide: BorderSide(color: Colors.grey.shade200)),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                            BorderSide(color: Colors.grey.shade200)),
+                        borderSide: BorderSide(color: Colors.grey.shade200)),
                     focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(
@@ -1256,8 +1283,8 @@ class _SidebarDepartmentsSheetState
                   backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
                 child: const Icon(Icons.add, color: Colors.white),
               ),
@@ -1273,8 +1300,8 @@ class _SidebarDepartmentsSheetState
                 final dept = _departments[i];
                 return Container(
                   margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
                       color: AppColors.primarySurface,
                       borderRadius: BorderRadius.circular(10)),
@@ -1382,12 +1409,11 @@ class _ApiUrlSheetState extends State<_ApiUrlSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('API Server URL',
-                      style: TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w800)),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   Text('e.g. http://192.168.1.100:8000/api',
                       style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSecondary)),
+                          fontSize: 12, color: AppColors.textSecondary)),
                 ],
               ),
             ],
@@ -1397,16 +1423,15 @@ class _ApiUrlSheetState extends State<_ApiUrlSheet> {
             controller: _ctrl,
             keyboardType: TextInputType.url,
             autocorrect: false,
-            style:
-                const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
             decoration: InputDecoration(
               hintText: 'http://192.168.1.100:8000/api',
-              prefixIcon: const Icon(Icons.link,
-                  size: 18, color: AppColors.primary),
+              prefixIcon:
+                  const Icon(Icons.link, size: 18, color: AppColors.primary),
               filled: true,
               fillColor: const Color(0xFFF6F8FF),
-              contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16, vertical: 14),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide(color: Colors.grey.shade200)),
@@ -1415,8 +1440,8 @@ class _ApiUrlSheetState extends State<_ApiUrlSheet> {
                   borderSide: BorderSide(color: Colors.grey.shade200)),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(
-                      color: AppColors.primary, width: 2)),
+                  borderSide:
+                      const BorderSide(color: AppColors.primary, width: 2)),
             ),
           ),
           const SizedBox(height: 20),
@@ -1437,8 +1462,8 @@ class _ApiUrlSheetState extends State<_ApiUrlSheet> {
                       child: CircularProgressIndicator(
                           color: Colors.white, strokeWidth: 2))
                   : const Text('Save URL',
-                      style: TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w700)),
+                      style:
+                          TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             ),
           ),
         ],
@@ -1506,8 +1531,7 @@ class _SidebarExportFormatsSheetState
               ),
               const SizedBox(width: 12),
               const Text('Export Formats',
-                  style: TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             ],
           ),
           const SizedBox(height: 20),
@@ -1546,8 +1570,7 @@ class _SidebarExportFormatsSheetState
     required ValueChanged<bool> onChanged,
   }) {
     return Container(
-      padding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(14),
@@ -1560,9 +1583,7 @@ class _SidebarExportFormatsSheetState
           Expanded(
             child: Text(label,
                 style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: color)),
+                    fontSize: 15, fontWeight: FontWeight.w600, color: color)),
           ),
           Switch(value: value, onChanged: onChanged, activeColor: color),
         ],

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/providers/auth_provider.dart';
+import '../../screens/shared/legal_screen.dart';
 import 'app_button.dart';
 
 // ── Public entry points ───────────────────────────────────────────────────────
@@ -20,6 +21,16 @@ class AccountActionButtons extends ConsumerWidget {
           icon: Icons.lock_reset_outlined,
           variant: AppButtonVariant.outline,
           onPressed: () => showChangePasswordSheet(context),
+        ),
+        const SizedBox(height: 12),
+        AppButton(
+          label: 'Legal & Delete Account',
+          icon: Icons.policy_outlined,
+          variant: AppButtonVariant.outline,
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const LegalScreen()),
+          ),
         ),
         const SizedBox(height: 12),
         AppButton(

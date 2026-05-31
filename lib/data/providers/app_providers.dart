@@ -366,7 +366,9 @@ class LeaveNotifier extends StateNotifier<List<LeaveModel>> {
   Future<void> submit(LeaveModel leave, {String? attachmentPath}) async {
     await _repository.addLeave(leave, attachmentPath: attachmentPath);
     _bumpRevision();
-    try { await refresh(); } catch (_) {}
+    try {
+      await refresh();
+    } catch (_) {}
   }
 
   Future<void> updateStatus({
@@ -382,7 +384,9 @@ class LeaveNotifier extends StateNotifier<List<LeaveModel>> {
       rejectionReason: rejectionReason,
     );
     _bumpRevision();
-    try { await refresh(); } catch (_) {}
+    try {
+      await refresh();
+    } catch (_) {}
   }
 
   Future<void> refresh() async {
@@ -550,7 +554,9 @@ class ExpenseNotifier extends StateNotifier<List<ExpenseModel>> {
       receiptFilePaths: receiptFilePaths,
     );
     _bumpRevision();
-    try { await refresh(); } catch (_) {}
+    try {
+      await refresh();
+    } catch (_) {}
   }
 
   Future<void> refresh() async {
@@ -606,13 +612,17 @@ class HolidayNotifier extends StateNotifier<List<HolidayModel>> {
   Future<void> add(HolidayModel holiday) async {
     await _repository.addHoliday(holiday);
     _bumpRevision();
-    try { await refresh(); } catch (_) {}
+    try {
+      await refresh();
+    } catch (_) {}
   }
 
   Future<void> remove(String id) async {
     await _repository.removeHoliday(id);
     _bumpRevision();
-    try { await refresh(); } catch (_) {}
+    try {
+      await refresh();
+    } catch (_) {}
   }
 
   Future<void> refresh() async {

@@ -766,7 +766,8 @@ class AppLocalizations {
     'penalty': 'الغرامة',
     'overtime_amount': 'مبلغ الوقت الإضافي',
     'salary_details': 'تفاصيل الراتب',
-    'generate_salary_confirm': 'إنشاء راتب لجميع الموظفين النشطين للشهر الحالي؟',
+    'generate_salary_confirm':
+        'إنشاء راتب لجميع الموظفين النشطين للشهر الحالي؟',
 
     // Loan details
     'total_balance': 'الرصيد الكلي',
@@ -845,7 +846,8 @@ class AppLocalizations {
     'camera_access_required': 'مطلوب صلاحية الكاميرا',
     'selfie_required_label': 'صورة شخصية مطلوبة',
     'duty_active_desc': 'مؤقت الدوام يعمل ويتم مراقبته.',
-    'duty_paused_desc': 'مؤقت الدوام موقوف حتى يتم التحقق من Wi-Fi المكتب والموقع مرة أخرى.',
+    'duty_paused_desc':
+        'مؤقت الدوام موقوف حتى يتم التحقق من Wi-Fi المكتب والموقع مرة أخرى.',
     'manual_wifi_entry': 'إدخال Wi-Fi يدوياً',
     'test_camera': 'اختبار الكاميرا',
     'open_app_settings_btn': 'فتح إعدادات التطبيق',
